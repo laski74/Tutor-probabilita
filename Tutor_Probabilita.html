@@ -1,0 +1,2377 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor di Matematica: La Probabilità</title>
+    
+    <!-- Configurazione MathJax -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e67e22;
+            --success: #27ae60;
+            --info: #8e44ad;
+            --bg: #f8f9fa;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--primary);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 20px;
+            background: var(--white);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 12px;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px solid var(--secondary);
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+        }
+
+        h1 { color: var(--primary); margin-bottom: 5px; }
+        .subtitle { font-style: italic; color: #666; }
+
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 20px;
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            padding: 10px 0;
+            z-index: 100;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab-link {
+            padding: 10px 15px;
+            border: none;
+            background: #eee;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .tab-link:hover { background: #ddd; }
+        .tab-link.active {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .tab-content { display: none; animation: fadeIn 0.5s; }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Theory Styles */
+        .theory-section { margin-bottom: 30px; }
+        .theory-card {
+            background: #fdfdfd;
+            border-left: 5px solid var(--secondary);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 4px;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .map-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #f0f4f8;
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px dashed var(--secondary);
+            margin-top: 40px;
+        }
+
+        /* Exercise Styles */
+        .exercise-container {
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: #fff;
+        }
+
+        .ex-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .ex-number {
+            background: var(--accent);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+        }
+
+        .btn-group { display: flex; gap: 10px; margin-top: 15px; }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.1s;
+        }
+
+        .btn:active { transform: scale(0.95); }
+        .btn-sol { background-color: var(--success); color: white; }
+        .btn-theory { background-color: var(--info); color: white; }
+
+        .hidden-panel {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-top: 2px solid #ddd;
+        }
+
+        .solution-title { color: var(--success); font-weight: bold; }
+        .theory-ref-title { color: var(--info); font-weight: bold; }
+
+        /* Mental Map SVG styles */
+        .node { fill: #fff; stroke: var(--primary); stroke-width: 2; }
+        .node-main { fill: var(--secondary); stroke: var(--primary); }
+        .text-main { fill: white; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Tutor di Matematica: Probabilità</h1>
+        <p class="subtitle">Guida completa e risoluzione esercizi (Matematica Verde 4B)</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-link active" onclick="openTab(event, 'tab1')">1. Teoria (1397-1421)</button>
+        <button class="tab-link" onclick="openTab(event, 'tab2')">2. Es. Base</button>
+        <button class="tab-link" onclick="openTab(event, 'tab3')">3. Somma/Prodotto</button>
+        <button class="tab-link" onclick="openTab(event, 'tab4')">4. Riepilogo 1</button>
+        <button class="tab-link" onclick="openTab(event, 'tab5')">5. Bayes</button>
+        <button class="tab-link" onclick="openTab(event, 'tab6')">6. Riepilogo 2</button>
+        <button class="tab-link" onclick="openTab(event, 'tab7')">7. Fondamentali</button>
+        <button class="tab-link" onclick="openTab(event, 'tab8')">8. Competenze</button>
+    </div>
+
+    <!-- TAB 1: TEORIA -->
+    <div id="tab1" class="tab-content active">
+        <section class="theory-section">
+            <h2>Concetti Fondamentali</h2>
+            <div class="theory-card">
+                <h3>1. L'Evento e lo Spazio Campionario</h3>
+                <p><b>Esperimento aleatorio:</b> un fenomeno di cui non possiamo prevedere il risultato con certezza (es. lancio di un dado).</p>
+                <p><b>Spazio campionario ($U$):</b> l'insieme di tutti i possibili esiti di un esperimento.</p>
+                <p><b>Evento ($E$):</b> un qualunque sottoinsieme di $U$.
+                    <ul>
+                        <li><i>Evento elementare:</i> costituito da un solo esito.</li>
+                        <li><i>Evento certo:</i> coincide con $U$, $P(E)=1$.</li>
+                        <li><i>Evento impossibile:</i> l'insieme vuoto $\emptyset$, $P(E)=0$.</li>
+                    </ul>
+                </p>
+            </div>
+
+            <div class="theory-card">
+                <h3>2. Definizioni di Probabilità</h3>
+                <p><b>Classica (Laplace):</b> Si applica quando gli esiti sono equiprobabili.
+                    $$P(E) = \frac{\text{numero casi favorevoli}}{\text{numero casi possibili}}$$
+                </p>
+                <hr>
+                <p><b>Statistica (Frequentista):</b> Si basa sulla frequenza relativa su un gran numero di prove $n$.
+                    $$f(E) = \frac{k}{n} \xrightarrow{n \to \infty} P(E)$$
+                    <i>Legge dei grandi numeri:</i> al crescere delle prove, la frequenza tende alla probabilità teorica.
+                </p>
+                <hr>
+                <p><b>Soggettiva:</b> Grado di fiducia che una persona coerente assegna al verificarsi di un evento, basato su una scommessa equa.
+                    $$P(E) = \frac{\text{somma che si è disposti a pagare}}{\text{somma che si riceve in caso di vincita}}$$
+                </p>
+            </div>
+
+            <div class="theory-card" style="border-left-color: var(--accent);">
+                <h3>3. Operazioni tra Eventi</h3>
+                <p><b>Evento contrario:</b> $P(\bar{E}) = 1 - P(E)$.</p>
+                <p><b>Somma Logica (Unione):</b> $E_1 \cup E_2$ (almeno uno si verifica).
+                    <ul>
+                        <li>Eventi incompatibili ($E_1 \cap E_2 = \emptyset$): $P(E_1 \cup E_2) = P(E_1) + P(E_2)$</li>
+                        <li>Eventi compatibili: $P(E_1 \cup E_2) = P(E_1) + P(E_2) - P(E_1 \cap E_2)$</li>
+                    </ul>
+                </p>
+                <p><b>Prodotto Logico (Intersezione):</b> $E_1 \cap E_2$ (entrambi si verificano).
+                    <ul>
+                        <li>Eventi indipendenti: $P(E_1 \cap E_2) = P(E_1) \cdot P(E_2)$</li>
+                        <li>Eventi dipendenti: $P(E_1 \cap E_2) = P(E_1) \cdot P(E_2|E_1)$</li>
+                    </ul>
+                </p>
+            </div>
+
+            <div class="theory-card" style="border-left-color: var(--info);">
+                <h3>4. Probabilità Condizionata e Bayes</h3>
+                <p><b>Probabilità di $A$ dato $B$:</b> $P(A|B) = \frac{P(A \cap B)}{P(B)}$. Rappresenta la probabilità che si verifichi $A$ sapendo che $B$ è già avvenuto.</p>
+                <p><b>Teorema di Bayes (Probabilità delle cause):</b>
+                    $$P(C_i | E) = \frac{P(C_i) \cdot P(E | C_i)}{P(E)}$$
+                    Dove $P(E) = \sum P(C_k) \cdot P(E | C_k)$ è la probabilità totale.
+                </p>
+            </div>
+
+            <div class="map-container">
+                <h3>Mappa Mentale dei Fondamentali</h3>
+                <svg width="600" height="300" viewBox="0 0 600 300">
+                    <!-- Central Node -->
+                    <rect x="225" y="120" width="150" height="60" rx="10" class="node-main" />
+                    <text x="300" y="155" text-anchor="middle" class="text-main">PROBABILITÀ</text>
+                    
+                    <!-- Branch 1: Definizioni -->
+                    <line x1="225" y1="150" x2="100" y2="70" stroke="#333" stroke-width="2" />
+                    <rect x="20" y="40" width="120" height="40" rx="5" class="node" />
+                    <text x="80" y="65" text-anchor="middle" font-size="12">DEFINIZIONI</text>
+                    
+                    <!-- Branch 2: Algebra -->
+                    <line x1="375" y1="150" x2="500" y2="70" stroke="#333" stroke-width="2" />
+                    <rect x="460" y="40" width="120" height="40" rx="5" class="node" />
+                    <text x="520" y="65" text-anchor="middle" font-size="12">SOMMA/PRODOTTO</text>
+                    
+                    <!-- Branch 3: Bayes -->
+                    <line x1="300" y1="180" x2="300" y2="240" stroke="#333" stroke-width="2" />
+                    <rect x="240" y="240" width="120" height="40" rx="5" class="node" />
+                    <text x="300" y="265" text-anchor="middle" font-size="12">T. DI BAYES</text>
+                </svg>
+            </div>
+        </section>
+    </div>
+
+    <!-- PUNTI DI INSERIMENTO PER LE ALTRE SCHEDE -->
+    <div id="tab2" class="tab-content">
+	<section class="exercise-section">
+    <h2>2. Esercizi Base: Eventi e Definizione Classica</h2>
+    <p>In questa sezione applichiamo la definizione di Laplace: $P(E) = \frac{f}{p}$, dove $f$ è il numero dei casi favorevoli e $p$ il numero dei casi possibili (equiprobabili).</p>
+
+    <!-- ESERCIZIO 1 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 1</span>
+            <strong>Lancio di un dado</strong>
+        </div>
+        <p>Calcola la probabilità che lanciando un dado regolare a 6 facce esca un numero dispari.</p>
+        <div class="btn-group">
+            <button class="btn btn-sol" onclick="togglePanel('sol2_1')">Svolgimento</button>
+            <button class="btn btn-theory" onclick="togglePanel('th2_1')">Teoria</button>
+        </div>
+        <div id="sol2_1" class="hidden-panel">
+            <p class="solution-title">Soluzione passo-passo:</p>
+            <ol>
+                <li><b>Spazio campionario:</b> $U = \{1, 2, 3, 4, 5, 6\}$. Totale casi possibili: $6$.</li>
+                <li><b>Casi favorevoli:</b> L'evento "esce un numero dispari" corrisponde a $\{1, 3, 5\}$. Totale casi favorevoli: $3$.</li>
+                <li><b>Calcolo:</b> $P(E) = \frac{3}{6} = \frac{1}{2} = 0,5$ (ovvero il $50\%$).</li>
+            </ol>
+        </div>
+        <div id="th2_1" class="hidden-panel">
+            <p class="theory-ref-title">Richiamo Teorico:</p>
+            <p>La probabilità classica presuppone che ogni faccia del dado abbia la stessa probabilità di uscire ($1/6$).</p>
+        </div>
+    </div>
+
+    <!-- ESERCIZIO 2 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 2</span>
+            <strong>Mazzo di 40 carte</strong>
+        </div>
+        <p>Estraendo una carta da un mazzo di 40, qual è la probabilità che sia un asso?</p>
+        <div class="btn-group">
+            <button class="btn btn-sol" onclick="togglePanel('sol2_2')">Svolgimento</button>
+        </div>
+        <div id="sol2_2" class="hidden-panel">
+            <p>I casi possibili sono $40$. Gli assi nel mazzo sono $4$ (uno per seme).<br>
+            $P(\text{Asso}) = \frac{4}{40} = \frac{1}{10} = 0,1$.</p>
+        </div>
+    </div>
+
+    <!-- ESERCIZIO 3 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 3</span>
+            <strong>Urna numerata</strong>
+        </div>
+        <p>Un'urna contiene 90 palline numerate da 1 a 90. Calcola la probabilità di estrarre un multiplo di 10.</p>
+        <div id="sol2_3" class="hidden-panel">
+            <p>I multipli di 10 tra 1 e 90 sono: $\{10, 20, 30, 40, 50, 60, 70, 80, 90\}$. In totale sono $9$.<br>
+            $P(E) = \frac{9}{90} = \frac{1}{10}$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol2_3')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 4 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 4</span>
+            <strong>Palline colorate</strong>
+        </div>
+        <p>In un sacchetto ci sono 5 palline rosse, 3 blu e 2 verdi. Probabilità di estrarre una pallina rossa?</p>
+        <div id="sol2_4" class="hidden-panel">
+            <p>Totale palline: $5 + 3 + 2 = 10$. Casi favorevoli (rosse): $5$.<br>
+            $P(R) = \frac{5}{10} = \frac{1}{2}$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol2_4')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 5 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 5</span>
+            <strong>Due monete</strong>
+        </div>
+        <p>Lanciando due monete, qual è la probabilità che escano due "Croce"?</p>
+        <div id="sol2_5" class="hidden-panel">
+            <p>Spazio campionario $U = \{(T,T), (T,C), (C,T), (C,C)\}$. Totale 4 casi.<br>
+            Favorevoli: $\{(C,C)\}$, ovvero 1 caso.<br>
+            $P(C,C) = \frac{1}{4} = 0,25$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol2_5')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 6 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 6</span>
+            <strong>Parola MATEMATICA</strong>
+        </div>
+        <p>Scegliendo a caso una lettera della parola MATEMATICA, qual è la probabilità che sia una vocale?</p>
+        <div id="sol2_6" class="hidden-panel">
+            <p>Lettere totali: 10. Vocale: {A, E, A, I, A} (5 vocali).<br>
+            $P(V) = \frac{5}{10} = \frac{1}{2}$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol2_6')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 7 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 7</span>
+            <strong>Lancio dado (< 3)</strong>
+        </div>
+        <p>Probabilità che lanciando un dado esca un numero minore di 3.</p>
+        <div id="sol2_7" class="hidden-panel">
+            <p>Casi favorevoli: $\{1, 2\}$. Totale: 2.<br>
+            $P(E) = \frac{2}{6} = \frac{1}{3}$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol2_7')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 8 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 8</span>
+            <strong>Figura di carte</strong>
+        </div>
+        <p>Probabilità di estrarre una figura da un mazzo di 40 carte.</p>
+        <div id="sol2_8" class="hidden-panel">
+            <p>In un mazzo di 40 carte ci sono 12 figure (Fante, Cavallo, Re per 4 semi).<br>
+            $P(F) = \frac{12}{40} = \frac{3}{10} = 0,3$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol2_8')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 9 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 9</span>
+            <strong>Giorni della settimana</strong>
+        </div>
+        <p>Scegliendo un giorno della settimana a caso, probabilità che inizi con la lettera "M".</p>
+        <div id="sol2_9" class="hidden-panel">
+            <p>Giorni: 7. Favorevoli: {Lunedì, <b>Martedì</b>, <b>Mercoledì</b>...}. Sono 2.<br>
+            $P(E) = \frac{2}{7}$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol2_9')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 10 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 10</span>
+            <strong>Composizione classe</strong>
+        </div>
+        <p>In una classe di 25 alunni, 13 sono femmine. Probabilità di estrarre a sorte un maschio?</p>
+        <div id="sol2_10" class="hidden-panel">
+            <p>Maschi = $25 - 13 = 12$.<br>
+            $P(M) = \frac{12}{25} = 0,48$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol2_10')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 11 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 11</span>
+            <strong>Evento Impossibile</strong>
+        </div>
+        <p>Probabilità che lanciando un dado esca il numero 7.</p>
+        <div id="sol2_11" class="hidden-panel">
+            <p>L'evento è impossibile nel lancio di un dado standard.<br>
+            $P(E) = \frac{0}{6} = 0$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol2_11')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 12 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 12</span>
+            <strong>Complementare</strong>
+        </div>
+        <p>Se la probabilità che piova è 0,3, qual è la probabilità che non piova?</p>
+        <div id="sol2_12" class="hidden-panel">
+            <p>Utilizziamo la regola dell'evento contrario: $P(\bar{E}) = 1 - P(E)$.<br>
+            $P(\text{no pioggia}) = 1 - 0,3 = 0,7$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol2_12')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 13 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 13</span>
+            <strong>Tombola (Primo)</strong>
+        </div>
+        <p>Estraendo un numero della tombola (1-90), probabilità che sia un numero primo minore di 10.</p>
+        <div id="sol2_13" class="hidden-panel">
+            <p>Numeri primi < 10: $\{2, 3, 5, 7\}$. Totale: 4.<br>
+            $P(E) = \frac{4}{90} = \frac{2}{45}$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol2_13')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 14 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 14</span>
+            <strong>Seme di fiori</strong>
+        </div>
+        <p>Probabilità di estrarre una carta di fiori da un mazzo di 52 carte.</p>
+        <div id="sol2_14" class="hidden-panel">
+            <p>In un mazzo da 52, ogni seme ha 13 carte.<br>
+            $P(E) = \frac{13}{52} = \frac{1}{4} = 0,25$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol2_14')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 15 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 15</span>
+            <strong>Multiplo di 3</strong>
+        </div>
+        <p>Lancio di un dado: probabilità che esca un multiplo di 3.</p>
+        <div id="sol2_15" class="hidden-panel">
+            <p>Casi favorevoli: $\{3, 6\}$. Totale: 2.<br>
+            $P(E) = \frac{2}{6} = \frac{1}{3}$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol2_15')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 16 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 16</span>
+            <strong>Tre monete</strong>
+        </div>
+        <p>Lanciando tre monete, probabilità di avere esattamente 3 "Teste".</p>
+        <div id="sol2_16" class="hidden-panel">
+            <p>Casi possibili: $2^3 = 8$.<br>
+            Casi favorevoli: $\{(T,T,T)\}$, ovvero 1.<br>
+            $P(E) = \frac{1}{8} = 0,125$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol2_16')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 17 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 17</span>
+            <strong>Mese dell'anno</strong>
+        </div>
+        <p>Scegliendo un mese a caso, probabilità che abbia 31 giorni.</p>
+        <div id="sol2_17" class="hidden-panel">
+            <p>Mesi totali: 12. Mesi con 31 giorni: {Gen, Mar, Mag, Lug, Ago, Ott, Dic}. Totale: 7.<br>
+            $P(E) = \frac{7}{12}$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol2_17')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 18 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 18</span>
+            <strong>Consonante</strong>
+        </div>
+        <p>Estraendo una lettera dall'alfabeto italiano (21 lettere), probabilità che sia una consonante.</p>
+        <div id="sol2_18" class="hidden-panel">
+            <p>Vocali: 5. Consonanti: $21 - 5 = 16$.<br>
+            $P(E) = \frac{16}{21}$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol2_18')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 19 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 19</span>
+            <strong>Due dadi (Somma 2)</strong>
+        </div>
+        <p>Lanciando due dadi, probabilità che la somma sia 2.</p>
+        <div id="sol2_19" class="hidden-panel">
+            <p>Casi possibili: $6 \times 6 = 36$.<br>
+            Casi favorevoli: solo $(1,1)$. Totale: 1.<br>
+            $P(E) = \frac{1}{36}$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol2_19')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 20 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 20</span>
+            <strong>Lampadine difettose</strong>
+        </div>
+        <p>In una scatola di 50 lampadine, 2 sono rotte. Qual è la probabilità che estraendone una sia funzionante?</p>
+        <div id="sol2_20" class="hidden-panel">
+            <p>Funzionanti: $50 - 2 = 48$.<br>
+            $P(F) = \frac{48}{50} = \frac{24}{25} = 0,96$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol2_20')">Svolgimento</button>
+    </div>
+
+</section>
+	
+	
+	</div>
+    <div id="tab3" class="tab-content">
+	<section class="exercise-section">
+    <h2>3. Somma Logica, Probabilità Condizionata e Prodotto Logico</h2>
+    <p>In questa scheda affrontiamo gli eventi composti. Ricorda: <b>Somma ($\cup$)</b> si usa per "almeno uno dei due", <b>Prodotto ($\cap$)</b> per "entrambi insieme".</p>
+
+    <!-- ESERCIZIO 1: SOMMA LOGICA (INCOMPATIBILI) -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 1</span>
+            <strong>Somma Logica: Estrazione Carte</strong>
+        </div>
+        <p>Estraendo una carta da un mazzo di 40, qual è la probabilità che sia un Asso o un Re?</p>
+        <div class="btn-group">
+            <button class="btn btn-sol" onclick="togglePanel('sol3_1')">Svolgimento</button>
+            <button class="btn btn-theory" onclick="togglePanel('th3_1')">Teoria</button>
+        </div>
+        <div id="sol3_1" class="hidden-panel">
+            <p class="solution-title">Analisi:</p>
+            <p>Gli eventi sono: $A = \{Asso\}$ e $B = \{Re\}$.</p>
+            <p><b>Passaggio 1:</b> Verifica compatibilità. Una carta può essere contemporaneamente Asso e Re? No. Gli eventi sono <b>incompatibili</b> ($A \cap B = \emptyset$).</p>
+            <p><b>Passaggio 2:</b> Calcolo delle singole probabilità: $P(A) = 4/40$, $P(B) = 4/40$.</p>
+            <p><b>Passaggio 3:</b> Applichiamo la formula della somma: $P(A \cup B) = P(A) + P(B) = \frac{4}{40} + \frac{4}{40} = \frac{8}{40} = \frac{1}{5} = 0,2$.</p>
+        </div>
+        <div id="th3_1" class="hidden-panel">
+            <p class="theory-ref-title">Regola della Somma:</p>
+            <p>Se due eventi sono incompatibili, la probabilità della loro unione è semplicemente la somma delle probabilità. $P(A \cup B) = P(A) + P(B)$.</p>
+        </div>
+    </div>
+
+    <!-- ESERCIZIO 2: SOMMA LOGICA (COMPATIBILI) -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 2</span>
+            <strong>Somma Logica: Asso o Cuori</strong>
+        </div>
+        <p>Qual è la probabilità di estrarre un Asso o una carta di Cuori da un mazzo di 40?</p>
+        <div id="sol3_2" class="hidden-panel">
+            <p class="solution-title">Analisi:</p>
+            <p>$A = \{Asso\}$, $B = \{Cuori\}$. Esiste l'Asso di Cuori? Sì! Quindi gli eventi sono <b>compatibili</b>.</p>
+            <ol>
+                <li>$P(A) = 4/40$ (quattro assi).</li>
+                <li>$P(B) = 10/40$ (dieci carte di cuori).</li>
+                <li>$P(A \cap B) = 1/40$ (l'asso di cuori, contato in entrambi i gruppi).</li>
+                <li><b>Calcolo:</b> $P(A \cup B) = P(A) + P(B) - P(A \cap B) = \frac{4}{40} + \frac{10}{40} - \frac{1}{40} = \frac{13}{40}$.</li>
+            </ol>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol3_2')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 3: PRODOTTO LOGICO (INDIPENDENTI) -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 3</span>
+            <strong>Lancio di due dadi: Doppio 6</strong>
+        </div>
+        <p>Lanciando due dadi, qual è la probabilità che escano due 6?</p>
+        <div id="sol3_3" class="hidden-panel">
+            <p>Gli eventi sono <b>indipendenti</b>: il risultato del primo dado non influenza il secondo.</p>
+            <p>$P(6 \text{ sul primo}) = 1/6$.<br>
+            $P(6 \text{ sul secondo}) = 1/6$.<br>
+            $P(\text{entrambi}) = P(1^\circ) \cdot P(2^\circ) = \frac{1}{6} \cdot \frac{1}{6} = \frac{1}{36}$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol3_3')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 4: PRODOTTO LOGICO (DIPENDENTI) -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 4</span>
+            <strong>Urna senza reimmissione</strong>
+        </div>
+        <p>Un'urna contiene 5 palline bianche e 5 nere. Estraendone due consecutivamente senza rimettere la prima nell'urna, qual è la probabilità che siano entrambe bianche?</p>
+        <div id="sol3_4" class="hidden-panel">
+            <p class="solution-title">Eventi Dipendenti:</p>
+            <ol>
+                <li>Prima estrazione: $P(B_1) = \frac{5}{10} = \frac{1}{2}$.</li>
+                <li>Seconda estrazione: Se la prima era bianca, ora restano 9 palline totali e solo 4 bianche.</li>
+                <li>Probabilità condizionata: $P(B_2 | B_1) = \frac{4}{9}$.</li>
+                <li><b>Prodotto:</b> $P(B_1 \cap B_2) = \frac{1}{2} \cdot \frac{4}{9} = \frac{4}{18} = \frac{2}{9}$.</li>
+            </ol>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol3_4')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 5: PROBABILITÀ CONDIZIONATA -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 5</span>
+            <strong>Definizione di Condizionata</strong>
+        </div>
+        <p>Sapendo che $P(A) = 0,4$, $P(B) = 0,5$ e $P(A \cap B) = 0,2$, calcola $P(A|B)$.</p>
+        <div id="sol3_5" class="hidden-panel">
+            <p>Applichiamo la formula: $P(A|B) = \frac{P(A \cap B)}{P(B)}$.</p>
+            <p>$P(A|B) = \frac{0,2}{0,5} = \frac{2}{5} = 0,4$.</p>
+            <p><b>Curiosità:</b> Poiché $P(A|B) = P(A)$, gli eventi sono indipendenti.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol3_5')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 6: TEST CLINICO -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 6</span>
+            <strong>Affidabilità di un test</strong>
+        </div>
+        <p>Un test diagnostico ha una probabilità del 95% di essere positivo se la malattia è presente. Se il 2% della popolazione è malata, qual è la probabilità che una persona sia malata E il test sia positivo?</p>
+        <div id="sol3_6" class="hidden-panel">
+            <p>Dati: $P(M) = 0,02$ (prob. malato), $P(pos|M) = 0,95$ (prob. positivo dato malato).</p>
+            <p>Cerchiamo $P(M \cap pos) = P(M) \cdot P(pos|M) = 0,02 \cdot 0,95 = 0,019$.</p>
+            <p>Risultato: $1,9\%$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol3_6')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 7: TIRO CON L'ARCO -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 7</span>
+            <strong>Eventi indipendenti: Tiro a segno</strong>
+        </div>
+        <p>Due arcieri colpiscono il centro con probabilità $0,7$ e $0,8$. Se tirano contemporaneamente, probabilità che entrambi colpiscano il centro?</p>
+        <div id="sol3_7" class="hidden-panel">
+            <p>$P(A \cap B) = P(A) \cdot P(B) = 0,7 \cdot 0,8 = 0,56$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol3_7')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 8: ALMENO UNO (COMPLEMENTARE) -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 8</span>
+            <strong>Probabilità di "Almeno uno"</strong>
+        </div>
+        <p>Utilizzando i dati dell'esercizio precedente, qual è la probabilità che almeno uno colpisca il centro?</p>
+        <div id="sol3_8" class="hidden-panel">
+            <p><b>Strategia:</b> Calcoliamo il complementare di "nessuno colpisce il centro".</p>
+            <p>Prob. che A fallisca: $1 - 0,7 = 0,3$.<br>
+            Prob. che B fallisca: $1 - 0,8 = 0,2$.<br>
+            Prob. che entrambi falliscano: $0,3 \cdot 0,2 = 0,06$.<br>
+            <b>Risultato:</b> $1 - 0,06 = 0,94$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol3_8')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 9: CARTE (COMPATIBILI 2) -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 9</span>
+            <strong>Re o Figura</strong>
+        </div>
+        <p>In un mazzo di 40, probabilità di estrarre un Re o una Figura?</p>
+        <div id="sol3_9" class="hidden-panel">
+            <p>Attenzione! Ogni Re è anche una figura. Gli eventi sono inclusi.</p>
+            <p>$P(Re \cup Figura) = P(Figura) = 12/40 = 0,3$.</p>
+            <p>Se applichi la formula: $4/40 + 12/40 - 4/40 = 12/40$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol3_9')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 10: MONETE -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 10</span>
+            <strong>Lancio di 3 monete</strong>
+        </div>
+        <p>Probabilità che escano 3 "Teste" sapendo che la prima è "Testa".</p>
+        <div id="sol3_10" class="hidden-panel">
+            <p>Spazio campionario ridotto: avendo già Testa come prima, restano le combinazioni delle altre due: $(T,T), (T,C), (C,T), (C,C)$. Totale 4 casi possibili.</p>
+            <p>Caso favorevole: solo $(T,T)$ nelle restanti due. Probabilità $= 1/4$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol3_10')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 11: MACCHINARI -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 11</span>
+            <strong>Guasto macchinari</strong>
+        </div>
+        <p>Due macchine lavorano in serie. La macchina A si guasta con prob. 0,1, la B con prob. 0,2. Il sistema si ferma se almeno una si guasta. Prob. che il sistema si fermi?</p>
+        <div id="sol3_11" class="hidden-panel">
+            <p>$P(A \cup B) = P(A) + P(B) - P(A \cap B) = 0,1 + 0,2 - (0,1 \cdot 0,2) = 0,3 - 0,02 = 0,28$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol3_11')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 12: ESTRAZIONE CON REIMMISSIONE -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 12</span>
+            <strong>Con reimmissione</strong>
+        </div>
+        <p>Urna con 3 rosse e 7 blu. Estraggo due palline CON reimmissione. Prob. che siano entrambe rosse?</p>
+        <div id="sol3_12" class="hidden-panel">
+            <p>Sono indipendenti perché rimetto la pallina.</p>
+            <p>$P = (3/10) \cdot (3/10) = 9/100 = 0,09$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol3_12')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 13: ESTRAZIONE SENZA REIMMISSIONE (CONTRARIO) -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 13</span>
+            <strong>Senza reimmissione</strong>
+        </div>
+        <p>Stessa urna dell'Es. 12. Estraggo due palline SENZA reimmissione. Prob. che siano entrambe rosse?</p>
+        <div id="sol3_13" class="hidden-panel">
+            <p>$P = (3/10) \cdot (2/9) = 6/90 = 1/15 \approx 0,066$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol3_13')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 14: INTERSEZIONE EVENTI COMPLEMENTARI -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 14</span>
+            <strong>Semafori</strong>
+        </div>
+        <p>Due semafori sono verdi con prob. 0,4 e 0,5. Prob. che siano entrambi rossi?</p>
+        <div id="sol3_14" class="hidden-panel">
+            <p>Prob. Rossi: $P(\bar{V}_1) = 0,6$ e $P(\bar{V}_2) = 0,5$.<br>
+            $P(\text{entrambi rossi}) = 0,6 \cdot 0,5 = 0,3$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol3_14')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 15: SOMMA (NON MULTIPLI) -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 15</span>
+            <strong>Tombola: Multipli</strong>
+        </div>
+        <p>Estraendo un numero tra 1 e 90, probabilità che sia multiplo di 5 o di 9?</p>
+        <div id="sol3_15" class="hidden-panel">
+            <p>Multipli di 5: 18 ($90/5$).<br>
+            Multipli di 9: 10 ($90/9$).<br>
+            Multipli comuni (45 e 90): 2.<br>
+            $P = \frac{18}{90} + \frac{10}{90} - \frac{2}{90} = \frac{26}{90} = \frac{13}{45}$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol3_15')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 16: PAROLA -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 16</span>
+            <strong>Prob. Condizionata in una parola</strong>
+        </div>
+        <p>Scegliendo una lettera a caso dalla parola PROBABILITA, qual è la probabilità che sia una B sapendo che è una consonante?</p>
+        <div id="sol3_16" class="hidden-panel">
+            <p>Consonanti (P, R, B, B, L, T): 6.<br>
+            Lettere B tra le consonanti: 2.<br>
+            $P = 2/6 = 1/3$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol3_16')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 17: TRE EVENTI INDIPENDENTI -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 17</span>
+            <strong>Tre interruttori</strong>
+        </div>
+        <p>Tre interruttori in parallelo funzionano con prob. 0,9 ciascuno. Il sistema funziona se almeno uno è attivo. Prob. funzionamento?</p>
+        <div id="sol3_17" class="hidden-panel">
+            <p>$P(\text{funz}) = 1 - P(\text{nessuno})$.<br>
+            $P(\text{nessuno}) = 0,1 \cdot 0,1 \cdot 0,1 = 0,001$.<br>
+            $P(\text{funz}) = 1 - 0,001 = 0,999$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol3_17')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 18: CONDIZIONATA DADI -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 18</span>
+            <strong>Dadi: Somma 8 dato pari</strong>
+        </div>
+        <p>Lanciando due dadi, prob. che la somma sia 8 sapendo che il primo dado ha dato un numero pari.</p>
+        <div id="sol3_18" class="hidden-panel">
+            <p>Casi possibili (primo dado 2, 4 o 6): $3 \times 6 = 18$.<br>
+            Casi favorevoli (somma 8): $(2,6), (4,4), (6,2)$. Sono 3.<br>
+            $P = 3/18 = 1/6$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol3_18')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 19: CARTE E SEMI -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 19</span>
+            <strong>Picche o Bastoni</strong>
+        </div>
+        <p>In un mazzo di 40, prob. di estrarre Picche o Bastoni?</p>
+        <div id="sol3_19" class="hidden-panel">
+            <p>Eventi incompatibili: $10/40 + 10/40 = 20/40 = 0,5$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol3_19')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 20: SOMMA LOGICA DI COMPLEMENTARI -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 20</span>
+            <strong>Non estrarre assi</strong>
+        </div>
+        <p>Estraendo due carte (senza reimmissione), probabilità che NESSUNA sia un asso.</p>
+        <div id="sol3_20" class="hidden-panel">
+            <p>Prima non asso: 36/40.<br>
+            Seconda non asso: 35/39.<br>
+            $P = \frac{36}{40} \cdot \frac{35}{39} = \frac{9}{10} \cdot \frac{35}{39} = \frac{3}{10} \cdot \frac{35}{13} = \frac{105}{130} = \frac{21}{26}$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol3_20')">Svolgimento</button>
+    </div>
+
+</section>
+	
+	</div>
+    <div id="tab4" class="tab-content">
+	<section class="exercise-section">
+    <h2>4. Scheda di Riepilogo (p. 1440 - 1444)</h2>
+    <p>In questa fase è fondamentale l'analisi del testo: identifica se gli eventi sono <b>compatibili</b> o <b>indipendenti</b> prima di procedere.</p>
+
+    <!-- ESERCIZIO 1 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 1</span>
+            <strong>Urna e Multipli</strong>
+        </div>
+        <p>Un'urna contiene 20 palline numerate da 1 a 20. Calcola la probabilità che estraendone una essa sia un multiplo di 4 o un multiplo di 5.</p>
+        <div class="btn-group">
+            <button class="btn btn-sol" onclick="togglePanel('sol4_1')">Svolgimento</button>
+            <button class="btn btn-theory" onclick="togglePanel('th4_1')">Teoria</button>
+        </div>
+        <div id="sol4_1" class="hidden-panel">
+            <p class="solution-title">Analisi:</p>
+            <p>Evento A: "multiplo di 4" $\{4, 8, 12, 16, 20\} \rightarrow P(A) = 5/20$.<br>
+               Evento B: "multiplo di 5" $\{5, 10, 15, 20\} \rightarrow P(B) = 4/20$.<br>
+               Intersezione: $\{20\}$ è in entrambi. $P(A \cap B) = 1/20$.</p>
+            <p><b>Calcolo:</b> $P(A \cup B) = 5/20 + 4/20 - 1/20 = 8/20 = 2/5 = 0,4$.</p>
+        </div>
+        <div id="th4_1" class="hidden-panel">
+            <p><b>Attenzione:</b> Non dimenticare di sottrarre l'elemento comune (il 20) perché è stato contato due volte!</p>
+        </div>
+    </div>
+
+    <!-- ESERCIZIO 2 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 2</span>
+            <strong>Esami Universitari</strong>
+        </div>
+        <p>Uno studente ha il 70% di probabilità di superare l'esame di Analisi e il 60% di superare Fisica. Se gli eventi sono indipendenti, qual è la probabilità che li superi entrambi?</p>
+        <div id="sol4_2" class="hidden-panel">
+            <p>$P(A \cap F) = P(A) \cdot P(F) = 0,7 \cdot 0,6 = 0,42$ (42%).</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol4_2')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 3 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 3</span>
+            <strong>Lancio dadi: Somma 7 o 11</strong>
+        </div>
+        <p>Lanciando due dadi, probabilità che la somma sia 7 o 11.</p>
+        <div id="sol4_3" class="hidden-panel">
+            <p>Somma 7: $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1) \rightarrow 6/36$.<br>
+               Somma 11: $(5,6),(6,5) \rightarrow 2/36$.<br>
+               Gli eventi sono incompatibili (una somma non può essere sia 7 che 11).<br>
+               $P = 6/36 + 2/36 = 8/36 = 2/9$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol4_3')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 4 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 4</span>
+            <strong>Tre lanci di moneta</strong>
+        </div>
+        <p>Probabilità di ottenere almeno una testa in 3 lanci.</p>
+        <div id="sol4_4" class="hidden-panel">
+            <p>Usa il complementare: $1 - P(\text{nessuna testa})$.<br>
+               $P(\text{nessuna testa}) = P(C,C,C) = (1/2)^3 = 1/8$.<br>
+               $P(\text{almeno una}) = 1 - 1/8 = 7/8$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol4_4')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 5 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 5</span>
+            <strong>Componenti in Serie</strong>
+        </div>
+        <p>Due componenti elettrici in serie funzionano con probabilità 0,9 e 0,8. Il circuito funziona solo se entrambi funzionano. Probabilità di successo?</p>
+        <div id="sol4_5" class="hidden-panel">
+            <p>$P = 0,9 \cdot 0,8 = 0,72$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol4_5')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 6 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 6</span>
+            <strong>Componenti in Parallelo</strong>
+        </div>
+        <p>Stessi componenti dell'es. precedente, ma in parallelo. Il circuito funziona se almeno uno funziona.</p>
+        <div id="sol4_6" class="hidden-panel">
+            <p>$P(\text{guasto}) = 0,1 \cdot 0,2 = 0,02$.<br>
+               $P(\text{funziona}) = 1 - 0,02 = 0,98$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol4_6')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 7 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 7</span>
+            <strong>Estrazione senza rimpiazzo</strong>
+        </div>
+        <p>Urna con 4R e 6N. Estrai due palline senza rimpiazzo. Probabilità di una rossa e una nera in quest'ordine.</p>
+        <div id="sol4_7" class="hidden-panel">
+            <p>$P(R_1 \cap N_2) = P(R_1) \cdot P(N_2|R_1) = \frac{4}{10} \cdot \frac{6}{9} = \frac{24}{90} = \frac{4}{15}$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol4_7')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 8 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 8</span>
+            <strong>Estrazione senza rimpiazzo (ordine qualsiasi)</strong>
+        </div>
+        <p>Stessa urna dell'es. 7. Probabilità di una rossa e una nera in ordine qualsiasi.</p>
+        <div id="sol4_8" class="hidden-panel">
+            <p>Casi: $(R,N)$ o $(N,R)$.<br>
+               $P = (4/10 \cdot 6/9) + (6/10 \cdot 4/9) = 24/90 + 24/90 = 48/90 = 8/15$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol4_8')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 9 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 9</span>
+            <strong>Mazzo 52: Figura o Cuori</strong>
+        </div>
+        <p>Probabilità di estrarre una figura o una carta di cuori.</p>
+        <div id="sol4_9" class="hidden-panel">
+            <p>Figure: 12. Cuori: 13. Figure di cuori: 3.<br>
+               $P = (12+13-3)/52 = 22/52 = 11/26$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol4_9')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 10 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 10</span>
+            <strong>Figli</strong>
+        </div>
+        <p>In una famiglia con due figli, probabilità che siano entrambi maschi sapendo che il primo è maschio.</p>
+        <div id="sol4_10" class="hidden-panel">
+            <p>Spazio campionario ridotto a {(M,M), (M,F)}. Favorevole: 1.<br>
+               $P = 1/2$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol4_10')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 11 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 11</span>
+            <strong>Bersaglio</strong>
+        </div>
+        <p>Un tiratore centra il bersaglio con $P=0,6$. Qual è la probabilità che lo manchi per tre volte di fila?</p>
+        <div id="sol4_11" class="hidden-panel">
+            <p>$P(\text{mancare}) = 1 - 0,6 = 0,4$.<br>
+               $P(\text{tre errori}) = 0,4^3 = 0,064$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol4_11')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 12 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 12</span>
+            <strong>Tombola: Somma cifre</strong>
+        </div>
+        <p>Estraendo un numero (1-90), probabilità che la somma delle cifre sia 3.</p>
+        <div id="sol4_12" class="hidden-panel">
+            <p>Numeri favorevoli: $\{3, 12, 21, 30\}$. Totale: 4.<br>
+               $P = 4/90 = 2/45$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol4_12')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 13 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 13</span>
+            <strong>Carte: Asso dato che è nera</strong>
+        </div>
+        <p>Mazzo da 40. Prob. sia un asso sapendo che è una carta nera (picche o fiori).</p>
+        <div id="sol4_13" class="hidden-panel">
+            <p>Carte nere: 20. Assi neri: 2.<br>
+               $P = 2/20 = 1/10$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol4_13')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 14 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 14</span>
+            <strong>Dadi: Almeno un 6</strong>
+        </div>
+        <p>Lancio di due dadi: probabilità di almeno un 6.</p>
+        <div id="sol4_14" class="hidden-panel">
+            <p>$1 - P(\text{nessun 6}) = 1 - (5/6 \cdot 5/6) = 1 - 25/36 = 11/36$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol4_14')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 15 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 15</span>
+            <strong>Pendolari</strong>
+        </div>
+        <p>In un ufficio il 60% usa il treno, il 50% l'auto, il 30% entrambi. Prob. che un impiegato usi almeno uno dei due mezzi?</p>
+        <div id="sol4_15" class="hidden-panel">
+            <p>$P(T \cup A) = 0,6 + 0,5 - 0,3 = 0,8$ (80%).</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol4_15')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 16 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 16</span>
+            <strong>Dadi: Somma > 10</strong>
+        </div>
+        <p>Lancio di due dadi: probabilità che la somma sia maggiore di 10.</p>
+        <div id="sol4_16" class="hidden-panel">
+            <p>Casi favorevoli: $(5,6), (6,5), (6,6)$. Totale: 3.<br>
+               $P = 3/36 = 1/12$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol4_16')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 17 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 17</span>
+            <strong>Test a risposta multipla</strong>
+        </div>
+        <p>Un test ha 5 risposte di cui una sola corretta. Rispondendo a caso a due domande, prob. di indovinarle entrambe.</p>
+        <div id="sol4_17" class="hidden-panel">
+            <p>$P = 1/5 \cdot 1/5 = 1/25 = 0,04$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol4_17')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 18 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 18</span>
+            <strong>Mazzo 40: Due figure consecutive</strong>
+        </div>
+        <p>Estrai due carte senza rimpiazzo. Prob. siano due figure.</p>
+        <div id="sol4_18" class="hidden-panel">
+            <p>$P = 12/40 \cdot 11/39 = 3/10 \cdot 11/39 = 33/390 = 11/130$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol4_18')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 19 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 19</span>
+            <strong>Sport</strong>
+        </div>
+        <p>In una classe il 40% gioca a calcio, il 30% a basket. Nessuno gioca a entrambi. Prob. che uno studente scelto a caso pratichi uno dei due sport?</p>
+        <div id="sol4_19" class="hidden-panel">
+            <p>Eventi incompatibili: $0,4 + 0,3 = 0,7$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol4_19')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 20 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 20</span>
+            <strong>Pezzi difettosi</strong>
+        </div>
+        <p>Una macchina produce il 5% di pezzi difettosi. Probabilità che in un lotto di 2 pezzi estratti a caso entrambi siano sani?</p>
+        <div id="sol4_20" class="hidden-panel">
+            <p>$P(\text{sano}) = 0,95$.<br>
+               $P(\text{due sani}) = 0,95 \cdot 0,95 = 0,9025$ (circa 90%).</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol4_20')">Svolgimento</button>
+    </div>
+
+</section>
+	
+	
+	
+	</div>
+    <div id="tab5" class="tab-content">
+	<section class="exercise-section">
+    <h2>5. Teorema di Bayes (p. 1444 - 1447)</h2>
+    <p>Il Teorema di Bayes permette di calcolare la probabilità di una <i>causa</i> sapendo che si è verificato un determinato <i>effetto</i>. La formula è:
+    $$P(C_i | E) = \frac{P(C_i) \cdot P(E | C_i)}{P(E)}$$
+    dove $P(E)$ è la probabilità totale calcolata con la formula: $P(E) = \sum P(C_k) \cdot P(E | C_k)$.</p>
+
+    <!-- ESERCIZIO 1 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 1</span>
+            <strong>Test Diagnostico (Classico)</strong>
+        </div>
+        <p>Una malattia colpisce l'1% della popolazione. Un test ha un'affidabilità del 99% (positivo se malati) e produce falsi positivi nel 2% dei sani. Se una persona è positiva al test, qual è la probabilità che sia effettivamente malata?</p>
+        <div class="btn-group">
+            <button class="btn btn-sol" onclick="togglePanel('sol5_1')">Svolgimento</button>
+            <button class="btn btn-theory" onclick="togglePanel('th5_1')">Approfondimento</button>
+        </div>
+        <div id="sol5_1" class="hidden-panel">
+            <p class="solution-title">Analisi e Calcolo:</p>
+            <ul>
+                <li>Causas: $M$ (Malato, $P(M)=0,01$), $S$ (Sano, $P(S)=0,99$).</li>
+                <li>Effetto: $+$ (Test positivo).</li>
+                <li>Condizionate: $P(+|M)=0,99$, $P(+|S)=0,02$.</li>
+            </ul>
+            <p>1. Calcolo Probabilità Totale $P(+)$:<br>
+            $P(+) = P(M)P(+|M) + P(S)P(+|S) = (0,01 \cdot 0,99) + (0,99 \cdot 0,02) = 0,0099 + 0,0198 = 0,0297$.</p>
+            <p>2. Applicazione Bayes $P(M|+)$:<br>
+            $P(M|+) = \frac{0,0099}{0,0297} = \frac{1}{3} \approx 0,333$ (33,3%).</p>
+        </div>
+        <div id="th5_1" class="hidden-panel">
+            <p><b>Riflessione:</b> Sorprendente? Anche con un test molto preciso, se la malattia è rara, un risultato positivo indica una probabilità di essere malati di solo 1 su 3. Questo accade perché il numero di "falsi positivi" tra i sani supera il numero di "veri positivi" tra i malati.</p>
+        </div>
+    </div>
+
+    <!-- ESERCIZIO 2 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 2</span>
+            <strong>Produzione Industriale</strong>
+        </div>
+        <p>Tre macchine A, B e C producono rispettivamente il 50%, il 30% e il 20% dei pezzi. Le percentuali di pezzi difettosi sono 2%, 3% e 4%. Viene estratto un pezzo difettoso: qual è la probabilità che provenga dalla macchina A?</p>
+        <div id="sol5_2" class="hidden-panel">
+            <p>$P(A)=0,5, P(B)=0,3, P(C)=0,2$.<br>
+            $P(D|A)=0,02, P(D|B)=0,03, P(D|C)=0,04$.<br>
+            $P(D) = (0,5 \cdot 0,02) + (0,3 \cdot 0,03) + (0,2 \cdot 0,04) = 0,01 + 0,009 + 0,008 = 0,027$.<br>
+            $P(A|D) = \frac{0,01}{0,027} = \frac{10}{27} \approx 0,37$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol5_2')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 3 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 3</span>
+            <strong>Filtro Spam</strong>
+        </div>
+        <p>In una casella email, il 70% dei messaggi è spam. Il filtro identifica come spam il 90% delle email spam e il 5% di quelle normali. Se un messaggio è marcato come spam, probabilità che sia legittimo?</p>
+        <div id="sol5_3" class="hidden-panel">
+            <p>$P(S)=0,7, P(L)=0,3$. $P(M|S)=0,9, P(M|L)=0,05$.<br>
+            $P(M) = (0,7 \cdot 0,9) + (0,3 \cdot 0,05) = 0,63 + 0,015 = 0,645$.<br>
+            $P(L|M) = \frac{0,015}{0,645} \approx 0,023$ (2,3%).</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol5_3')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 4 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 4</span>
+            <strong>Tre Urne</strong>
+        </div>
+        <p>Urna A (2 bianche, 3 nere), Urna B (4 bianche, 1 nera), Urna C (1 bianca, 4 nere). Si sceglie un'urna a caso ed esce una pallina bianca. Probabilità che sia l'urna B?</p>
+        <div id="sol5_4" class="hidden-panel">
+            <p>$P(U) = 1/3$ per ogni urna.<br>
+            $P(B|A)=2/5, P(B|B)=4/5, P(B|C)=1/5$.<br>
+            $P(B) = \frac{1}{3}(\frac{2}{5} + \frac{4}{5} + \frac{1}{5}) = \frac{7}{15}$.<br>
+            $P(B|B) = \frac{1/3 \cdot 4/5}{7/15} = \frac{4/15}{7/15} = \frac{4}{7}$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol5_4')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 5 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 5</span>
+            <strong>Allarme Antifurto</strong>
+        </div>
+        <p>Un allarme suona con probabilità 0,99 se c'è un furto e 0,01 se non c'è. La probabilità di un furto è 0,001. Se l'allarme suona, qual è la probabilità che ci sia un furto?</p>
+        <div id="sol5_5" class="hidden-panel">
+            <p>$P(S) = (0,001 \cdot 0,99) + (0,999 \cdot 0,01) \approx 0,01098$.<br>
+            $P(F|S) = \frac{0,00099}{0,01098} \approx 0,09$ (solo il 9%).</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol5_5')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 6 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 6</span>
+            <strong>Studenti e Studio</strong>
+        </div>
+        <p>In una classe il 60% studia. Se uno studia, passa l'esame con prob. 0,9. Se non studia, passa con prob. 0,2. Uno studente passa l'esame: probabilità che abbia studiato?</p>
+        <div id="sol5_6" class="hidden-panel">
+            <p>$P(Studia) = 0,6, P(Passa|S)=0,9, P(Passa|NS)=0,2$.<br>
+            $P(P) = (0,6 \cdot 0,9) + (0,4 \cdot 0,2) = 0,54 + 0,08 = 0,62$.<br>
+            $P(S|P) = \frac{0,54}{0,62} = \frac{27}{31} \approx 0,87$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol5_6')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 7 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 7</span>
+            <strong>Fornitore di chip</strong>
+        </div>
+        <p>Fornitore A (60% pezzi, 1% difetto), Fornitore B (40% pezzi, 2% difetto). Un chip è sano: probabilità che venga da B?</p>
+        <div id="sol5_7" class="hidden-panel">
+            <p>Attenzione: l'effetto è "pezzo sano" ($S$).<br>
+            $P(S|A)=0,99, P(S|B)=0,98$.<br>
+            $P(S) = (0,6 \cdot 0,99) + (0,4 \cdot 0,98) = 0,594 + 0,392 = 0,986$.<br>
+            $P(B|S) = \frac{0,392}{0,986} \approx 0,397$ (39,7%).</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol5_7')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 8 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 8</span>
+            <strong>Il problema dei Taxi</strong>
+        </div>
+        <p>In una città l'85% dei taxi è verde, il 15% blu. Un testimone vede un taxi blu in un incidente. La sua capacità di distinguere i colori è dell'80%. Qual è la probabilità che il taxi fosse davvero blu?</p>
+        <div id="sol5_8" class="hidden-panel">
+            <p>$P(B)=0,15, P(V)=0,85$. Testimonianza dice Blu ($T_B$).<br>
+            $P(T_B | B) = 0,8$ (corretto). $P(T_B | V) = 0,2$ (errore).<br>
+            $P(T_B) = (0,15 \cdot 0,8) + (0,85 \cdot 0,2) = 0,12 + 0,17 = 0,29$.<br>
+            $P(B | T_B) = 0,12 / 0,29 \approx 0,41$ (41%).</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol5_8')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 9 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 9</span>
+            <strong>Moneta Equa o Truccata</strong>
+        </div>
+        <p>In un sacchetto c'è una moneta equa e una con due teste. Se ne estrae una, si lancia ed esce testa. Probabilità che sia quella truccata?</p>
+        <div id="sol5_9" class="hidden-panel">
+            <p>$P(E)=0,5, P(T)=0,5$. $P(Testa|E)=0,5, P(Testa|T)=1$.<br>
+            $P(Testa) = (0,5 \cdot 0,5) + (0,5 \cdot 1) = 0,25 + 0,5 = 0,75$.<br>
+            $P(T|Testa) = \frac{0,5}{0,75} = \frac{2}{3} \approx 0,66$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol5_9')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 10 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 10</span>
+            <strong>Test Antidoping</strong>
+        </div>
+        <p>Il test è positivo per il 99% degli atleti che usano sostanze. È positivo per il 2% di chi non ne usa. Sapendo che il 5% degli atleti usa sostanze, qual è la prob. che un positivo sia pulito?</p>
+        <div id="sol5_10" class="hidden-panel">
+            <p>$P(U)=0,05, P(P)=0,95$. $P(+|U)=0,99, P(+|P)=0,02$.<br>
+            $P(+) = (0,05 \cdot 0,99) + (0,95 \cdot 0,02) = 0,0495 + 0,019 = 0,0685$.<br>
+            $P(P|+) = \frac{0,019}{0,0685} \approx 0,277$ (27,7%).</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol5_10')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 11 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 11</span>
+            <strong>Meteo</strong>
+        </div>
+        <p>Previsione pioggia corretta nell'80% dei casi (se piove, dice pioggia). Se non piove, dice pioggia nel 10% dei casi. Prob. pioggia oggi: 0,3. Se dice pioggia, pioverà?</p>
+        <div id="sol5_11" class="hidden-panel">
+            <p>$P(P)=0,3, P(NP)=0,7$. $P(D|P)=0,8, P(D|NP)=0,1$.<br>
+            $P(D) = 0,3 \cdot 0,8 + 0,7 \cdot 0,1 = 0,24 + 0,07 = 0,31$.<br>
+            $P(P|D) = 0,24/0,31 \approx 0,77$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol5_11')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 12 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 12</span>
+            <strong>Due scatole di lampadine</strong>
+        </div>
+        <p>Scatola 1 (10 lampadine, 1 rotta), Scatola 2 (10 lampadine, 5 rotte). Scelgo una scatola, estraggo una lampadina ed è rotta. Prob. provenga dalla Scatola 2?</p>
+        <div id="sol5_12" class="hidden-panel">
+            <p>$P(S1)=0,5, P(S2)=0,5$. $P(R|S1)=0,1, P(R|S2)=0,5$.<br>
+            $P(R) = 0,05 + 0,25 = 0,30$.<br>
+            $P(S2|R) = 0,25 / 0,30 = 5/6 \approx 0,83$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol5_12')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 13 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 13</span>
+            <strong>Incidente Stradale</strong>
+        </div>
+        <p>Il 20% dei guidatori è "a rischio". Un guidatore a rischio ha un incidente in un anno con prob. 0,1; gli altri con prob. 0,01. Un guidatore ha un incidente: probabilità che sia a rischio?</p>
+        <div id="sol5_13" class="hidden-panel">
+            <p>$P(R)=0,2, P(I|R)=0,1, P(I|NR)=0,01$.<br>
+            $P(I) = 0,02 + 0,008 = 0,028$.<br>
+            $P(R|I) = 0,02 / 0,028 = 20/28 = 5/7 \approx 0,71$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol5_13')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 14 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 14</span>
+            <strong>Errore di stampa</strong>
+        </div>
+        <p>In un libro di 100 pagine, 10 pagine hanno errori. Il correttore bozze trova un errore con prob. 0,9. Se non c'è errore, dice che c'è con prob. 0,05. Trova un errore: c'è davvero?</p>
+        <div id="sol5_14" class="hidden-panel">
+            <p>$P(E)=0,1, P(NE)=0,9$. $P(T|E)=0,9, P(T|NE)=0,05$.<br>
+            $P(T) = 0,09 + 0,045 = 0,135$.<br>
+            $P(E|T) = 0,09 / 0,135 = 2/3 \approx 0,66$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol5_14')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 15 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 15</span>
+            <strong>Canale TV</strong>
+        </div>
+        <p>Uno spettatore guarda il canale A (40% tempo) o B (60%). Su A c'è pubblicità per il 10% del tempo, su B per il 20%. Accende ed è pubblicità: prob. sia sul canale B?</p>
+        <div id="sol5_15" class="hidden-panel">
+            <p>$P(Pub) = (0,4 \cdot 0,1) + (0,6 \cdot 0,2) = 0,04 + 0,12 = 0,16$.<br>
+            $P(B|Pub) = 0,12 / 0,16 = 3/4 = 0,75$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol5_15')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 16 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 16</span>
+            <strong>Calcio</strong>
+        </div>
+        <p>Una squadra vince se piove (prob. 0,3) con prob. 0,4. Se non piove vince con prob. 0,7. Oggi ha vinto: probabilità che piovesse?</p>
+        <div id="sol5_16" class="hidden-panel">
+            <p>$P(V) = (0,3 \cdot 0,4) + (0,7 \cdot 0,7) = 0,12 + 0,49 = 0,61$.<br>
+            $P(Pioggia|V) = 0,12 / 0,61 \approx 0,196$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol5_16')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 17 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 17</span>
+            <strong>Produzione Bulloni</strong>
+        </div>
+        <p>Macchina 1 (70% produzione, 5% difetto), Macchina 2 (30% produzione, 10% difetto). Bullone difettoso: prob. dalla macchina 2?</p>
+        <div id="sol5_17" class="hidden-panel">
+            <p>$P(D) = 0,035 + 0,03 = 0,065$.<br>
+            $P(M2|D) = 0,03 / 0,065 = 30/65 = 6/13 \approx 0,46$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol5_17')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 18 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 18</span>
+            <strong>Segnale Radio</strong>
+        </div>
+        <p>Si trasmette 0 (60% tempo) o 1 (40%). Il rumore cambia uno 0 in 1 con prob. 0,1 e un 1 in 0 con prob. 0,2. Si riceve 1: probabilità che sia stato trasmesso 1?</p>
+        <div id="sol5_18" class="hidden-panel">
+            <p>$P(R1) = (0,6 \cdot 0,1) + (0,4 \cdot 0,8) = 0,06 + 0,32 = 0,38$.<br>
+            $P(T1|R1) = 0,32 / 0,38 = 16/19 \approx 0,84$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol5_18')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 19 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 19</span>
+            <strong>Analisi del sangue</strong>
+        </div>
+        <p>Un valore fuori norma indica patologia con prob. 0,95. Se sani, il valore è fuori norma con prob. 0,04. Solo il 2% ha la patologia. Valore fuori norma: prob. essere sani?</p>
+        <div id="sol5_19" class="hidden-panel">
+            <p>$P(Fuori) = (0,02 \cdot 0,95) + (0,98 \cdot 0,04) = 0,019 + 0,0392 = 0,0582$.<br>
+            $P(S|Fuori) = 0,0392 / 0,0582 \approx 0,673$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol5_19')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 20 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 20</span>
+            <strong>Software Bug</strong>
+        </div>
+        <p>Programmatore A scrive l'80% del codice (1 bug ogni 100 righe), B il 20% (5 bug ogni 100 righe). Si trova un bug in una riga: probabilità che l'abbia scritta B?</p>
+        <div id="sol5_20" class="hidden-panel">
+            <p>$P(Bug) = (0,8 \cdot 0,01) + (0,2 \cdot 0,05) = 0,008 + 0,01 = 0,018$.<br>
+            $P(B|Bug) = 0,01 / 0,018 = 10/18 = 5/9 \approx 0,55$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol5_20')">Svolgimento</button>
+    </div>
+
+</section>
+	
+	</div>
+    <div id="tab6" class="tab-content">
+	<section class="exercise-section">
+    <h2>6. Scheda di Riepilogo 2 (p. 1447 - 1450)</h2>
+    <p>In questo riepilogo avanzato, gli esercizi richiedono spesso l'uso combinato di più teoremi. Presta particolare attenzione alla distinzione tra <i>probabilità totale</i> e <i>probabilità delle cause (Bayes)</i>.</p>
+
+    <!-- ESERCIZIO 1 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 1</span>
+            <strong>Estrazioni consecutive</strong>
+        </div>
+        <p>Da un'urna contenente 6 palline rosse e 4 nere, si estraggono tre palline senza rimetterle nell'urna. Calcola la probabilità che le prime due siano rosse e la terza sia nera.</p>
+        <div class="btn-group">
+            <button class="btn btn-sol" onclick="togglePanel('sol6_1')">Svolgimento</button>
+            <button class="btn btn-theory" onclick="togglePanel('th6_1')">Teoria</button>
+        </div>
+        <div id="sol6_1" class="hidden-panel">
+            <p class="solution-title">Passaggi:</p>
+            <ol>
+                <li>$P(R_1) = \frac{6}{10}$ (6 rosse su 10 totali).</li>
+                <li>$P(R_2 | R_1) = \frac{5}{9}$ (restano 5 rosse su 9 totali).</li>
+                <li>$P(N_3 | R_1 \cap R_2) = \frac{4}{8}$ (restano 4 nere su 8 totali).</li>
+            </ol>
+            <p><b>Calcolo:</b> $P = \frac{6}{10} \cdot \frac{5}{9} \cdot \frac{4}{8} = \frac{3}{5} \cdot \frac{5}{9} \cdot \frac{1}{2} = \frac{1}{6} \approx 0,167$.</p>
+        </div>
+        <div id="th6_1" class="hidden-panel">
+            <p>Si applica il <b>teorema del prodotto logico</b> per eventi dipendenti. Nota come il denominatore diminuisca a ogni estrazione poiché non c'è reimmissione.</p>
+        </div>
+    </div>
+
+    <!-- ESERCIZIO 2 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 2</span>
+            <strong>Il bersaglio mobile</strong>
+        </div>
+        <p>Un tiratore ha probabilità $0,8$ di colpire un bersaglio. Se spara tre colpi indipendenti, qual è la probabilità che colpisca il bersaglio almeno due volte?</p>
+        <div id="sol6_2" class="hidden-panel">
+            <p>L'evento "almeno due volte" comprende: (colpito 2 volte) OPPURE (colpito 3 volte).</p>
+            <ul>
+                <li>Tre volte: $P(3) = 0,8^3 = 0,512$.</li>
+                <li>Due volte: Può mancare al primo, al secondo o al terzo colpo. <br>
+                $P(2) = 3 \cdot (0,8^2 \cdot 0,2) = 3 \cdot 0,128 = 0,384$.</li>
+            </ul>
+            <p><b>Totale:</b> $0,512 + 0,384 = 0,896$ (89,6%).</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol6_2')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 3 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 3</span>
+            <strong>Urne e Monete</strong>
+        </div>
+        <p>Si lancia una moneta: se esce testa si sceglie l'urna A (3R, 2B), se esce croce l'urna B (1R, 4B). Qual è la probabilità totale di estrarre una pallina rossa?</p>
+        <div id="sol6_3" class="hidden-panel">
+            <p>Applichiamo il Teorema della Probabilità Totale:</p>
+            <p>$P(R) = P(T) \cdot P(R|A) + P(C) \cdot P(R|B)$<br>
+            $P(R) = (0,5 \cdot \frac{3}{5}) + (0,5 \cdot \frac{1}{5}) = 0,3 + 0,1 = 0,4$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol6_3')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 4 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 4</span>
+            <strong>Controllo Qualità</strong>
+        </div>
+        <p>In una fabbrica, il 5% dei prodotti è difettoso. Un test automatico riconosce il difetto nel 90% dei casi, ma segnala come difettosi il 2% dei pezzi sani. Se il test segnala un difetto, qual è la probabilità che il pezzo sia sano?</p>
+        <div id="sol6_4" class="hidden-panel">
+            <p>Usiamo Bayes. $P(D)=0,05, P(S)=0,95$. $P(+|D)=0,9, P(+|S)=0,02$.<br>
+            1. $P(+) = (0,05 \cdot 0,9) + (0,95 \cdot 0,02) = 0,045 + 0,019 = 0,064$.<br>
+            2. $P(S|+) = \frac{0,019}{0,064} = \frac{19}{64} \approx 0,297$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol6_4')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 5 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 5</span>
+            <strong>Punteggio con due dadi</strong>
+        </div>
+        <p>Lanciando due dadi, calcola la probabilità che il prodotto dei punteggi sia un numero pari.</p>
+        <div id="sol6_5" class="hidden-panel">
+            <p>Il prodotto è DISPARI solo se entrambi i dadi sono dispari.<br>
+            $P(\text{dispari}) = \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$.<br>
+            Quindi $P(\text{pari}) = 1 - P(\text{dispari}) = 1 - \frac{1}{4} = \frac{3}{4} = 0,75$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol6_5')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 6 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 6</span>
+            <strong>Semafori intelligenti</strong>
+        </div>
+        <p>Un guidatore incontra due semafori. Il primo è verde con $P=0,6$, il secondo con $P=0,5$. Se il primo era rosso, la probabilità che il secondo sia verde sale a $0,7$. Probabilità di trovarli entrambi verdi?</p>
+        <div id="sol6_6" class="hidden-panel">
+            <p>Attenzione: i semafori sono dipendenti.<br>
+            $P(V_1 \cap V_2) = P(V_1) \cdot P(V_2|V_1)$.<br>
+            Dobbiamo capire $P(V_2|V_1)$. Se $P(V_2|R_1)=0,7$ e $P(V_2)=0,5$, usiamo la probabilità totale: <br>
+            $0,5 = P(V_1)P(V_2|V_1) + P(R_1)P(V_2|R_1) = 0,6 \cdot x + 0,4 \cdot 0,7$.<br>
+            $0,5 = 0,6x + 0,28 \rightarrow 0,22 = 0,6x \rightarrow x = 0,22/0,6 = 11/30$.<br>
+            <b>Risultato:</b> $0,6 \cdot (11/30) = 0,22$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol6_6')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 7 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 7</span>
+            <strong>Lampadine di lunga durata</strong>
+        </div>
+        <p>Una scatola contiene 10 lampadine: 7 durano più di 1000 ore, 3 meno. Se ne estraggono 2, qual è la probabilità che almeno una duri più di 1000 ore?</p>
+        <div id="sol6_7" class="hidden-panel">
+            <p>Usiamo il complementare: $1 - P(\text{entrambe durano meno})$.<br>
+            $P = 1 - (\frac{3}{10} \cdot \frac{2}{9}) = 1 - \frac{6}{90} = 1 - \frac{1}{15} = \frac{14}{15}$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol6_7')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 8 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 8</span>
+            <strong>Esame a quiz</strong>
+        </div>
+        <p>In un quiz con 4 opzioni, uno studente conosce la risposta corretta con prob. 0,6. Se non la conosce, tira a indovinare. Se ha risposto correttamente, qual è la prob. che conoscesse davvero la risposta?</p>
+        <div id="sol6_8" class="hidden-panel">
+            <p>Bayes: $P(C)=0,6, P(NC)=0,4$. $P(Giusta|C)=1, P(Giusta|NC)=0,25$.<br>
+            $P(G) = 0,6 \cdot 1 + 0,4 \cdot 0,25 = 0,6 + 0,1 = 0,7$.<br>
+            $P(C|G) = 0,6 / 0,7 = 6/7 \approx 0,857$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol6_8')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 9 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 9</span>
+            <strong>Estrazione Palline Pari/Dispari</strong>
+        </div>
+        <p>Si estrae un numero da 1 a 20. Evento A: "il numero è multiplo di 3", Evento B: "il numero è pari". Sono indipendenti?</p>
+        <div id="sol6_9" class="hidden-panel">
+            <p>$P(A) = 6/20 = 0,3$. $P(B) = 10/20 = 0,5$.<br>
+            $A \cap B = \{6, 12, 18\} \rightarrow P(A \cap B) = 3/20 = 0,15$.<br>
+            Verifica: $P(A) \cdot P(B) = 0,3 \cdot 0,5 = 0,15$.<br>
+            <b>Sì, sono indipendenti.</b></p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol6_9')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 10 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 10</span>
+            <strong>Canestro</strong>
+        </div>
+        <p>Un giocatore di basket ha l'80% ai tiri liberi. Se tira due volte, probabilità che faccia canestro solo al secondo tentativo?</p>
+        <div id="sol6_10" class="hidden-panel">
+            <p>Evento: (Sbaglia il primo) AND (Segna il secondo).<br>
+            $P = 0,2 \cdot 0,8 = 0,16$ (16%).</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol6_10')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 11 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 11</span>
+            <strong>Dadi: Somma 10 sapendo che...</strong>
+        </div>
+        <p>Si lanciano due dadi. Qual è la probabilità che la somma sia 10 sapendo che è uscito almeno un 5?</p>
+        <div id="sol6_11" class="hidden-panel">
+            <p>Spazio ridotto (almeno un 5): (5,1), (5,2), (5,3), (5,4), (5,5), (5,6), (1,5), (2,5), (3,5), (4,5), (6,5). Totale 11 casi.<br>
+            Favorevoli (somma 10): solo (5,5).<br>
+            <b>Risultato:</b> $1/11$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol6_11')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 12 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 12</span>
+            <strong>Urne non equiprobabili</strong>
+        </div>
+        <p>Urna 1 (4B, 2R), Urna 2 (1B, 5R). Si lancia un dado: se esce 6 si usa la 1, altrimenti la 2. Esce una rossa: prob. venga dall'Urna 1?</p>
+        <div id="sol6_12" class="hidden-panel">
+            <p>$P(U1)=1/6, P(U2)=5/6$.<br>
+            $P(R|U1)=2/6, P(R|U2)=5/6$.<br>
+            $P(R) = (1/6 \cdot 2/6) + (5/6 \cdot 5/6) = 2/36 + 25/36 = 27/36 = 3/4$.<br>
+            $P(U1|R) = \frac{2/36}{27/36} = 2/27$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol6_12')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 13 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 13</span>
+            <strong>Carte: Estrazione di 2 figure</strong>
+        </div>
+        <p>In un mazzo di 40, probabilità di estrarre due figure dello stesso seme (senza reimmissione).</p>
+        <div id="sol6_13" class="hidden-panel">
+            <p>Prima figura: 12/40. Seconda figura dello STESSO seme: restano 2 figure di quel seme su 39 carte.<br>
+            $P = \frac{12}{40} \cdot \frac{2}{39} = \frac{3}{10} \cdot \frac{2}{39} = \frac{6}{390} = \frac{1}{65}$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol6_13')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 14 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 14</span>
+            <strong>Vetro rotto</strong>
+        </div>
+        <p>In un carico di vetri, il 10% ha microfratture. Un vetro con microfratture si rompe durante il trasporto con prob. 0,8, gli altri con prob. 0,05. Un vetro arriva rotto: prob. avesse microfratture?</p>
+        <div id="sol6_14" class="hidden-panel">
+            <p>$P(M)=0,1, P(R|M)=0,8, P(R|NM)=0,05$.<br>
+            $P(R) = 0,1 \cdot 0,8 + 0,9 \cdot 0,05 = 0,08 + 0,045 = 0,125$.<br>
+            $P(M|R) = 0,08 / 0,125 = 80/125 = 16/25 = 0,64$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol6_14')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 15 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 15</span>
+            <strong>Mazzo 52: Colore e Valore</strong>
+        </div>
+        <p>Si estrae una carta da un mazzo di 52. Probabilità che sia un Re sapendo che è rossa.</p>
+        <div id="sol6_15" class="hidden-panel">
+            <p>Carte rosse: 26. Re rossi (Cuori e Quadri): 2.<br>
+            $P = 2/26 = 1/13$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol6_15')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 16 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 16</span>
+            <strong>Allarme Antincendio</strong>
+        </div>
+        <p>In un edificio ci sono due sensori. Il sensore A rileva il fumo con $P=0,95$, il sensore B con $P=0,90$. Se sono indipendenti, probabilità che un incendio sia rilevato?</p>
+        <div id="sol6_16" class="hidden-panel">
+            <p>"Rilevato" = almeno uno funziona.<br>
+            $1 - P(\text{nessuno funziona}) = 1 - (0,05 \cdot 0,10) = 1 - 0,005 = 0,995$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol6_16')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 17 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 17</span>
+            <strong>Pezzi difettosi (3 estrazioni)</strong>
+        </div>
+        <p>In un lotto di 10 pezzi ce ne sono 2 difettosi. Estraendone 3 senza reimmissione, prob. che nessuno sia difettoso.</p>
+        <div id="sol6_17" class="hidden-panel">
+            <p>$P = \frac{8}{10} \cdot \frac{7}{9} \cdot \frac{6}{8} = \frac{1}{10} \cdot \frac{7}{9} \cdot \frac{6}{1} = \frac{42}{90} = \frac{7}{15} \approx 0,467$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol6_17')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 18 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 18</span>
+            <strong>Scelta di una porta</strong>
+        </div>
+        <p>Dietro una di 3 porte c'è un premio. Ne scegli una. Il conduttore apre una porta vuota tra le altre due. Conviene cambiare?</p>
+        <div id="sol6_18" class="hidden-panel">
+            <p>Classico problema di Monty Hall.<br>
+            $P(\text{vittoria restando}) = 1/3$.<br>
+            $P(\text{vittoria cambiando}) = 2/3$.<br>
+            <b>Sì, conviene cambiare.</b></p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol6_18')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 19 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 19</span>
+            <strong>Pioggia e Incidente</strong>
+        </div>
+        <p>La prob. di pioggia è 0,2. La prob. di incidente è 0,1 se piove e 0,02 se non piove. Sapendo che c'è stato un incidente, prob. che piovesse?</p>
+        <div id="sol6_19" class="hidden-panel">
+            <p>$P(P)=0,2, P(I|P)=0,1, P(I|NP)=0,02$.<br>
+            $P(I) = 0,02 + 0,016 = 0,036$.<br>
+            $P(P|I) = 0,02/0,036 = 20/36 = 5/9 \approx 0,55$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol6_19')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 20 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 20</span>
+            <strong>Password numerica</strong>
+        </div>
+        <p>Una password è formata da 3 cifre. Qual è la probabilità che siano tutte diverse?</p>
+        <div id="sol6_20" class="hidden-panel">
+            <p>Casi totali: $10^3 = 1000$.<br>
+            Casi favorevoli (senza ripetizione): $10 \cdot 9 \cdot 8 = 720$.<br>
+            $P = 720/1000 = 0,72$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol6_20')">Svolgimento</button>
+    </div>
+
+</section>
+	
+	
+	
+	</div>
+    <div id="tab7" class="tab-content">
+	<section class="exercise-section">
+    <h2>7. Fai il punto sui fondamentali (p. 1452)</h2>
+    <p>Questi 11 esercizi rappresentano i pilastri del capitolo. Se riesci a risolverli con sicurezza, hai una buona padronanza della materia.</p>
+
+    <!-- ESERCIZIO 1 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 1</span>
+            <strong>Spazio Campionario: Due Dadi</strong>
+        </div>
+        <p>Lanciando due dadi, qual è la probabilità che la somma dei punteggi sia un numero primo?</p>
+        <div class="btn-group">
+            <button class="btn btn-sol" onclick="togglePanel('sol7_1')">Svolgimento</button>
+            <button class="btn btn-theory" onclick="togglePanel('th7_1')">Teoria</button>
+        </div>
+        <div id="sol7_1" class="hidden-panel">
+            <p class="solution-title">Analisi:</p>
+            <p>I casi possibili sono $6 \times 6 = 36$. I numeri primi possibili come somma (da 2 a 12) sono: $\{2, 3, 5, 7, 11\}$.</p>
+            <ul>
+                <li>Somma 2: $(1,1) \rightarrow 1$ caso</li>
+                <li>Somma 3: $(1,2), (2,1) \rightarrow 2$ casi</li>
+                <li>Somma 5: $(1,4), (2,3), (3,2), (4,1) \rightarrow 4$ casi</li>
+                <li>Somma 7: $(1,6), (2,5), (3,4), (4,3), (5,2), (6,1) \rightarrow 6$ casi</li>
+                <li>Somma 11: $(5,6), (6,5) \rightarrow 2$ casi</li>
+            </ul>
+            <p><b>Totale casi favorevoli:</b> $1+2+4+6+2 = 15$.<br>
+            <b>Risultato:</b> $P = 15/36 = 5/12 \approx 0,417$.</p>
+        </div>
+        <div id="th7_1" class="hidden-panel">
+            <p><b>Nota Metodologica:</b> Per questi esercizi è utilissimo visualizzare la tabella $6 \times 6$ degli esiti dei due dadi per non dimenticare nessuna coppia.</p>
+        </div>
+    </div>
+
+    <!-- ESERCIZIO 2 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 2</span>
+            <strong>Somma Logica: Carte</strong>
+        </div>
+        <p>Da un mazzo di 40 carte, qual è la probabilità di estrarre una figura o una carta di denari?</p>
+        <div id="sol7_2" class="hidden-panel">
+            <p>Evento A: "Figura" ($12/40$).<br>
+               Evento B: "Denari" ($10/40$).<br>
+               Intersezione: "Figura di denari" ($3/40$).<br>
+               $P(A \cup B) = 12/40 + 10/40 - 3/40 = 19/40 = 0,475$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol7_2')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 3 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 3</span>
+            <strong>Indipendenza: Monete</strong>
+        </div>
+        <p>Si lancia 4 volte una moneta. Qual è la probabilità di ottenere testa al primo lancio e tre croci nei successivi?</p>
+        <div id="sol7_3" class="hidden-panel">
+            <p>Gli eventi sono indipendenti. Ogni lancio ha $P=1/2$.<br>
+            $P(T \cap C \cap C \cap C) = 1/2 \cdot 1/2 \cdot 1/2 \cdot 1/2 = 1/16 = 0,0625$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol7_3')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 4 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 4</span>
+            <strong>Urna: Dipendenza</strong>
+        </div>
+        <p>In un'urna ci sono 10 palline: 3 gialle, 2 rosse, 5 blu. Estraendo due palline senza rimpiazzo, probabilità che siano entrambe blu?</p>
+        <div id="sol7_4" class="hidden-panel">
+            <p>$P(B_1 \cap B_2) = P(B_1) \cdot P(B_2|B_1) = 5/10 \cdot 4/9 = 20/90 = 2/9 \approx 0,222$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol7_4')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 5 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 5</span>
+            <strong>Probabilità Condizionata: Calcolo diretto</strong>
+        </div>
+        <p>Dati $P(A) = 0,6$, $P(B) = 0,4$ e $P(A \cup B) = 0,8$, calcola $P(A|B)$.</p>
+        <div id="sol7_5" class="hidden-panel">
+            <p>1. Troviamo l'intersezione: $P(A \cap B) = P(A) + P(B) - P(A \cup B) = 0,6 + 0,4 - 0,8 = 0,2$.<br>
+            2. Applichiamo la formula: $P(A|B) = \frac{P(A \cap B)}{P(B)} = \frac{0,2}{0,4} = 0,5$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol7_5')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 6 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 6</span>
+            <strong>Verifica Indipendenza</strong>
+        </div>
+        <p>Due eventi $A$ e $B$ sono tali che $P(A) = 0,5$, $P(B) = 0,3$ e $P(A \cup B) = 0,65$. Sono indipendenti?</p>
+        <div id="sol7_6" class="hidden-panel">
+            <p>1. Calcoliamo l'intersezione: $P(A \cap B) = 0,5 + 0,3 - 0,65 = 0,15$.<br>
+            2. Calcoliamo il prodotto delle probabilità: $P(A) \cdot P(B) = 0,5 \cdot 0,3 = 0,15$.<br>
+            <b>Conclusione:</b> Poiché $P(A \cap B) = P(A) \cdot P(B)$, gli eventi sono <b>indipendenti</b>.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol7_6')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 7 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 7</span>
+            <strong>Complementare: "Almeno uno"</strong>
+        </div>
+        <p>La probabilità che un tiratore colpisca il bersaglio è 0,7. Se tira 3 volte, qual è la probabilità che lo colpisca almeno una volta?</p>
+        <div id="sol7_7" class="hidden-panel">
+            <p>$P(\text{almeno uno}) = 1 - P(\text{nessuno})$.<br>
+            $P(\text{mancare}) = 0,3$.<br>
+            $P(\text{mancare 3 volte}) = 0,3^3 = 0,027$.<br>
+            $P = 1 - 0,027 = 0,973$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol7_7')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 8 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 8</span>
+            <strong>Bayes: Pezzo difettoso</strong>
+        </div>
+        <p>Una fabbrica ha due macchine: M1 produce il 60% dei pezzi (2% difettosi), M2 il 40% (5% difettosi). Un pezzo è difettoso: probabilità che venga da M1?</p>
+        <div id="sol7_8" class="hidden-panel">
+            <p>$P(D) = (0,6 \cdot 0,02) + (0,4 \cdot 0,05) = 0,012 + 0,020 = 0,032$.<br>
+            $P(M1|D) = \frac{0,012}{0,032} = \frac{12}{32} = \frac{3}{8} = 0,375$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol7_8')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 9 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 9</span>
+            <strong>Probabilità Totale: Urna</strong>
+        </div>
+        <p>Hai due urne: U1 (4B, 2R) e U2 (1B, 5R). Lanci un dado: se esce un numero minore di 3 usi U1, altrimenti U2. Probabilità di estrarre una bianca?</p>
+        <div id="sol7_9" class="hidden-panel">
+            <p>$P(U1) = 2/6 = 1/3$. $P(U2) = 4/6 = 2/3$.<br>
+            $P(B) = P(U1)P(B|U1) + P(U2)P(B|U2)$<br>
+            $P(B) = (1/3 \cdot 4/6) + (2/3 \cdot 1/6) = 4/18 + 2/18 = 6/18 = 1/3$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol7_9')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 10 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 10</span>
+            <strong>Password: Combinatoria</strong>
+        </div>
+        <p>Una password di 4 cifre è composta solo dai numeri {1, 2, 3, 4, 5}. Qual è la probabilità che le cifre siano tutte diverse?</p>
+        <div id="sol7_10" class="hidden-panel">
+            <p>Casi possibili (con ripetizione): $5^4 = 625$.<br>
+            Casi favorevoli (senza ripetizione): $5 \cdot 4 \cdot 3 \cdot 2 = 120$.<br>
+            $P = 120/625 = 24/125 = 0,192$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol7_10')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 11 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 11</span>
+            <strong>Definizione Statistica</strong>
+        </div>
+        <p>In un esperimento sono state effettuate 1000 prove e l'evento E si è verificato 320 volte. Se la probabilità teorica è 0,33, la legge dei grandi numeri è rispettata?</p>
+        <div id="sol7_11" class="hidden-panel">
+            <p>Frequenza relativa: $f = 320/1000 = 0,32$.<br>
+            La differenza tra probabilità teorica (0,33) e frequenza (0,32) è molto piccola (0,01).<br>
+            <b>Sì:</b> al crescere del numero di prove la frequenza tende ad avvicinarsi sempre più al valore teorico.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol7_11')">Svolgimento</button>
+    </div>
+
+</section>
+	
+	
+	</div>
+    <div id="tab8" class="tab-content">
+	<section class="exercise-section">
+    <h2>8. Allenati sulle competenze (p. 1453 - 1455)</h2>
+    <p>In questa sezione finale, la matematica esce dal libro e si applica a scenari reali. Gli esercizi richiedono capacità di <b>modellizzazione</b>: trasformare un problema concreto in uno schema probabilistico.</p>
+
+    <!-- ESERCIZIO 1 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 1</span>
+            <strong>Genetica e Probabilità</strong>
+        </div>
+        <p>In una pianta di piselli, il carattere "fiori rossi" (R) è dominante sul "fiori bianchi" (r). Se incrociamo due piante eterozigoti (Rr), qual è la probabilità di ottenere una pianta a fiori bianchi?</p>
+        <div class="btn-group">
+            <button class="btn btn-sol" onclick="togglePanel('sol8_1')">Svolgimento Guidato</button>
+            <button class="btn btn-theory" onclick="togglePanel('th8_1')">Approfondimento</button>
+        </div>
+        <div id="sol8_1" class="hidden-panel">
+            <p class="solution-title">Analisi del problema:</p>
+            <p>Ogni genitore trasmette un allele con probabilità $1/2$. Le combinazioni possibili sono:</p>
+            <ul>
+                <li>RR (Rosso): $1/2 \cdot 1/2 = 1/4$</li>
+                <li>Rr (Rosso): $1/2 \cdot 1/2 = 1/4$</li>
+                <li>rR (Rosso): $1/2 \cdot 1/2 = 1/4$</li>
+                <li>rr (Bianco): $1/2 \cdot 1/2 = 1/4$</li>
+            </ul>
+            <p><b>Risultato:</b> La probabilità di avere fiori bianchi (genotipo rr) è $1/4 = 0,25$ (25%).</p>
+        </div>
+        <div id="th8_1" class="hidden-panel">
+            <p>Questo è un esempio di come la probabilità spieghi le leggi di Mendel. Il calcolo si basa sull'indipendenza della trasmissione degli alleli dai genitori ai figli.</p>
+        </div>
+    </div>
+
+    <!-- ESERCIZIO 2 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 2</span>
+            <strong>Affidabilità di un sistema di sicurezza</strong>
+        </div>
+        <p>Un caveau è protetto da due sensori indipendenti. Il sensore A ha una probabilità di guasto di 0,05, il sensore B di 0,08. Qual è la probabilità che un'intrusione non venga rilevata da nessuno dei due?</p>
+        <div id="sol8_2" class="hidden-panel">
+            <p>L'evento "intrusione non rilevata" accade se si guastano ENTRAMBI i sensori.<br>
+            Poiché sono indipendenti, usiamo il prodotto logico:<br>
+            $P(G_A \cap G_B) = P(G_A) \cdot P(G_B) = 0,05 \cdot 0,08 = 0,004$.<br>
+            <b>Risultato:</b> 0,4%.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol8_2')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 3 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 3</span>
+            <strong>Economia: Investimenti</strong>
+        </div>
+        <p>Un investitore stima che un'azione salirà con prob. 0,6 se l'economia cresce e con prob. 0,2 se l'economia ristagna. La crescita è stimata al 70%. Se l'azione è salita, prob. che l'economia sia cresciuta?</p>
+        <div id="sol8_3" class="hidden-panel">
+            <p>Usiamo Bayes.<br>
+            $P(C)=0,7, P(R)=0,3$. $P(S|C)=0,6, P(S|R)=0,2$.<br>
+            $P(S) = (0,7 \cdot 0,6) + (0,3 \cdot 0,2) = 0,42 + 0,06 = 0,48$.<br>
+            $P(C|S) = 0,42 / 0,48 = 42/48 = 7/8 = 0,875$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol8_3')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 4 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 4</span>
+            <strong>Gestione Rischi: Assicurazioni</strong>
+        </div>
+        <p>Una polizza copre un danno che avviene con prob. 0,01. Se il danno avviene, l'azienda paga 10.000€. Qual è il premio equo che l'assicurazione deve chiedere per non perdere?</p>
+        <div id="sol8_4" class="hidden-panel">
+            <p>Il premio equo corrisponde alla "speranza matematica":<br>
+            $E = \text{Probabilità} \times \text{Costo} = 0,01 \cdot 10.000 = 100€$.<br>
+            L'assicurazione chiederà più di 100€ per avere un profitto e coprire le spese.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol8_4')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 5 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 5</span>
+            <strong>Marketing: Email Click</strong>
+        </div>
+        <p>Una campagna email ha un tasso di apertura del 20%. Se un utente apre l'email, clicca sul link nel 15% dei casi. Qual è la prob. che un utente clicchi sul link ricevendo l'email?</p>
+        <div id="sol8_5" class="hidden-panel">
+            <p>$P(A)=0,20, P(C|A)=0,15$.<br>
+            $P(C \cap A) = 0,20 \cdot 0,15 = 0,03$.<br>
+            <b>Risultato:</b> 3%.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol8_5')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 6 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 6</span>
+            <strong>Medicina: Test di Screening</strong>
+        </div>
+        <p>Un test per il diabete ha una sensibilità del 98%. Viene usato su una popolazione dove il 5% ha il diabete. Se il test è negativo, qual è la probabilità di essere comunque malati?</p>
+        <div id="sol8_6" class="hidden-panel">
+            <p>$P(M)=0,05, P(S)=0,95$. $P(-|M)=1-0,98=0,02$. $P(-|S)=1$ (assumiamo zero falsi positivi per semplicità).<br>
+            $P(-) = (0,05 \cdot 0,02) + (0,95 \cdot 1) = 0,001 + 0,95 = 0,951$.<br>
+            $P(M|-) = 0,001 / 0,951 \approx 0,00105$ (0,1%).</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol8_6')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 7 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 7</span>
+            <strong>Sport: Sequenza di vittorie</strong>
+        </div>
+        <p>Un tennista vince un set con prob. 0,6. Qual è la probabilità che vinca un match "al meglio dei tre" (vince chi arriva a 2 set)?</p>
+        <div id="sol8_7" class="hidden-panel">
+            <p>Combinazioni per vincere: (V,V), (V,S,V), (S,V,V).<br>
+            $P(VV) = 0,6 \cdot 0,6 = 0,36$.<br>
+            $P(VSV) = 0,6 \cdot 0,4 \cdot 0,6 = 0,144$.<br>
+            $P(SVV) = 0,4 \cdot 0,6 \cdot 0,6 = 0,144$.<br>
+            $P(\text{totale}) = 0,36 + 0,144 + 0,144 = 0,648$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol8_7')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 8 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 8</span>
+            <strong>Ambiente: Inquinamento</strong>
+        </div>
+        <p>Due centraline monitorano l'aria. La prob. che la prima rilevi uno sforamento è 0,9, la seconda 0,8. Se lo sforamento avviene, qual è la prob. che venga rilevato da una sola centralina?</p>
+        <div id="sol8_8" class="hidden-panel">
+            <p>Casi: (C1 OK, C2 NO) oppure (C1 NO, C2 OK).<br>
+            $P = (0,9 \cdot 0,2) + (0,1 \cdot 0,8) = 0,18 + 0,08 = 0,26$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol8_8')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 9 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 9</span>
+            <strong>Diritto: Prova del DNA</strong>
+        </div>
+        <p>In un processo, la prob. che un individuo a caso abbia il DNA corrispondente alla traccia è $10^{-6}$. Se l'imputato corrisponde, e la popolazione è di 1 milione di persone, qual è la prob. che sia innocente?</p>
+        <div id="sol8_9" class="hidden-panel">
+            <p>In un milione di persone, ci si aspetta 1 corrispondenza oltre al colpevole.<br>
+            Quindi ci sono 2 persone con quel DNA. La prob. di essere innocente è $1/2 = 0,5$.<br>
+            <b>Nota:</b> Questo è il paradosso dell'evidenza del DNA senza altre prove.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol8_9')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 10 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 10</span>
+            <strong>Traffico Dati</strong>
+        </div>
+        <p>Un server riceve pacchetti da due linee: L1 (70%) e L2 (30%). L1 ha una perdita pacchetti dello 0,1%, L2 dell'1%. Un pacchetto è perso: prob. venga da L2?</p>
+        <div id="sol8_10" class="hidden-panel">
+            <p>$P(\text{perso}) = (0,7 \cdot 0,001) + (0,3 \cdot 0,01) = 0,0007 + 0,003 = 0,0037$.<br>
+            $P(L2|\text{perso}) = 0,003 / 0,0037 \approx 0,81$ (81%).</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol8_10')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 11 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 11</span>
+            <strong>Controllo Passaporti</strong>
+        </div>
+        <p>Un sistema biometrico sbaglia nel riconoscere un volto con prob. 0,02. Se passano 100 persone autorizzate, qual è la probabilità che almeno una venga bloccata?</p>
+        <div id="sol8_11" class="hidden-panel">
+            <p>$1 - P(\text{tutti passano}) = 1 - (0,98)^{100} \approx 1 - 0,13 = 0,87$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol8_11')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 12 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 12</span>
+            <strong>Banca: Affidabilità Creditizia</strong>
+        </div>
+        <p>Un cliente "buono" paga il debito con prob. 0,99. Un cliente "rischioso" lo paga con prob. 0,7. Il 90% dei clienti sono buoni. Un debito non viene pagato: prob. il cliente sia rischioso?</p>
+        <div id="sol8_12" class="hidden-panel">
+            <p>$P(B)=0,9, P(R)=0,1$. $P(NP|B)=0,01, P(NP|R)=0,3$.<br>
+            $P(NP) = 0,009 + 0,03 = 0,039$.<br>
+            $P(R|NP) = 0,03 / 0,039 \approx 0,77$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol8_12')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 13 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 13</span>
+            <strong>Meteorologia: Allerta</strong>
+        </div>
+        <p>Un'allerta meteo è emessa se la prob. di alluvione supera 0,5. Il sistema ha prob. 0,9 di prevedere correttamente l'evento. Se c'è stata l'alluvione ma l'allerta non era scattata, cosa si può dedurre?</p>
+        <div id="sol8_13" class="hidden-panel">
+            <p>Si deduce che il sistema ha commesso un "errore di secondo tipo" (falso negativo). La probabilità di questo evento è legata alla precisione del modello previsionale e alla soglia di rischio impostata.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol8_13')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 14 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 14</span>
+            <strong>Logistica: Consegne</strong>
+        </div>
+        <p>Un corriere consegna in orario con prob. 0,9 se non c'è traffico (70% dei giorni) e con prob. 0,4 se c'è traffico. Prob. che oggi arrivi in orario?</p>
+        <div id="sol8_14" class="hidden-panel">
+            <p>$P(O) = (0,7 \cdot 0,9) + (0,3 \cdot 0,4) = 0,63 + 0,12 = 0,75$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol8_14')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 15 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 15</span>
+            <strong>Informatica: Antivirus</strong>
+        </div>
+        <p>Un virus è rilevato da un software A con $P=0,8$ e da B con $P=0,7$. Se li usi entrambi, qual è la probabilità che il virus sfugga a entrambi?</p>
+        <div id="sol8_15" class="hidden-panel">
+            <p>$P(\text{fuga}) = (1 - 0,8) \cdot (1 - 0,7) = 0,2 \cdot 0,3 = 0,06$ (6%).</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol8_15')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 16 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 16</span>
+            <strong>E-commerce: Carrello abbandonato</strong>
+        </div>
+        <p>Il 70% degli utenti mette un oggetto nel carrello ma non acquista. Se si invia un coupon, il 20% di questi acquista. Senza coupon, acquista solo il 5%. Prob. vendita con coupon?</p>
+        <div id="sol8_16" class="hidden-panel">
+            <p>L'invio del coupon trasforma una probabilità condizionata bassa in una più alta. $P(\text{Vendita}) = 0,20$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol8_16')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 17 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 17</span>
+            <strong>Gioco d'azzardo: Gratta e vinci</strong>
+        </div>
+        <p>Un biglietto su 5 vince un premio. Se ne compro 3, qual è la probabilità di vincere ALMENO un premio?</p>
+        <div id="sol8_17" class="hidden-panel">
+            <p>$1 - P(\text{perdere sempre}) = 1 - (4/5)^3 = 1 - 64/125 = 61/125 = 0,488$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol8_17')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 18 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 18</span>
+            <strong>Sociologia: Opinioni</strong>
+        </div>
+        <p>In un sondaggio, il 60% è favorevole a una legge. Se se ne intervistano 2, prob. che siano uno favorevole e uno contrario?</p>
+        <div id="sol8_18" class="hidden-panel">
+            <p>Casi: (F, C) o (C, F).<br>
+            $P = (0,6 \cdot 0,4) + (0,4 \cdot 0,6) = 0,24 + 0,24 = 0,48$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol8_18')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 19 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 19</span>
+            <strong>Qualità: Lampadine</strong>
+        </div>
+        <p>Un lotto ha 100 lampadine, 5 sono difettose. Ne prendo 2. Prob. che la seconda sia difettosa sapendo che la prima lo era?</p>
+        <div id="sol8_19" class="hidden-panel">
+            <p>Dopo la prima difettosa, restano 99 lampadine totali e 4 difettose.<br>
+            $P = 4/99 \approx 0,04$.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol8_19')">Svolgimento</button>
+    </div>
+
+    <!-- ESERCIZIO 20 -->
+    <div class="exercise-container">
+        <div class="ex-header">
+            <span class="ex-number">Es. 20</span>
+            <strong>Problema di Monty Hall (3 porte)</strong>
+        </div>
+        <p>Hai scelto la porta 1. Il conduttore apre la porta 3 che è vuota. Se la probabilità iniziale era 1/3, perché dopo l'apertura della porta 3 la probabilità della porta 2 diventa 2/3?</p>
+        <div id="sol8_20" class="hidden-panel">
+            <p>Perché il conduttore NON apre una porta a caso. Lui sa dove è il premio e deve aprirne una vuota. Questo "trasferisce" tutta la probabilità delle due porte che non hai scelto (2/3) sull'unica rimasta chiusa.</p>
+        </div>
+        <button class="btn btn-sol" onclick="togglePanel('sol8_20')">Svolgimento</button>
+    </div>
+
+</section>
+	
+	
+	
+	
+	</div>
+
+</div>
+
+<script>
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].classList.remove("active");
+        }
+        tablinks = document.getElementsByClassName("tab-link");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].classList.remove("active");
+        }
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+        
+        // Rielabora MathJax per il nuovo contenuto visibile
+        if (window.MathJax) {
+            MathJax.typeset();
+        }
+    }
+
+    function togglePanel(id) {
+        var panel = document.getElementById(id);
+        if (panel.style.display === "block") {
+            panel.style.display = "none";
+        } else {
+            panel.style.display = "block";
+            // Forza il rendering MathJax nel pannello appena aperto
+            if (window.MathJax) {
+                MathJax.typeset([panel]);
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
